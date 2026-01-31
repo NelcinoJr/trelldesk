@@ -28,6 +28,16 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'trello' => [
+        'key' => env('TRELLO_KEY'), // API Key
+        'token' => env('TRELLO_TOKEN'), // Server Token (for background tasks)
+        'board_id' => env('TRELLO_BOARD_ID'),
+        'list_id' => env('TRELLO_LIST_ID'),
+        'client_id' => env('TRELLO_KEY'), // Same as Key for OAuth
+        'client_secret' => env('TRELLO_SECRET'), // Needed for OAuth
+        'redirect' => env('APP_URL') . '/auth/trello/callback',
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
