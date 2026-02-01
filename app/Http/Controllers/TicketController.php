@@ -15,9 +15,21 @@ class TicketController extends Controller
         $this->trelloService = $trelloService;
     }
 
+    public function getBoards(): JsonResponse
+    {
+        $boards = $this->trelloService->getBoards();
+        return response()->json($boards);
+    }
+
     public function getLists(): JsonResponse
     {
-        $lists = $this->trelloService->getLists();
+        $boardId = request('boardId');
+        
+        if (!$boardId) {
+            return response()->json(['message' => 'Board ID is required'], 400);
+        }
+
+        $lists = $this->trelloService->getLists($boardId);
         return response()->json($lists);
     }
 
@@ -29,10 +41,13 @@ class TicketController extends Controller
 
         $data = $request->validated();
         
-        // Force user data from session
+        // Force user data from session, but allow email override if session email is missing
         $user = session('trello_user');
         $data['name'] = $user['name'];
-        $data['email'] = $user['email'];
+        // Use session email if available, otherwise keep the validated request email
+        if (!empty($user['email'])) {
+            $data['email'] = $user['email'];
+        }
 
         // 1. Create Card
         $card = $this->trelloService->createCard($data);

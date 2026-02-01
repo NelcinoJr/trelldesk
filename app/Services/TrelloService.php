@@ -10,15 +10,12 @@ class TrelloService
 {
     protected string $apiKey;
     protected string $apiToken;
-    protected string $boardId;
-    protected string $listId;
 
     public function __construct()
     {
         $this->apiKey = config('services.trello.key');
-        $this->apiToken = config('services.trello.token');
-        $this->boardId = config('services.trello.board_id');
-        $this->listId = config('services.trello.list_id');
+        // Default to server token, but prefer user token if available
+        $this->apiToken = session('trello_user.token') ?? config('services.trello.token');
     }
 
     /**
@@ -31,10 +28,13 @@ class TrelloService
     {
         $url = "https://api.trello.com/1/cards";
 
+        // Refresh token from session just in case
+        $token = session('trello_user.token') ?? $this->apiToken;
+
         $payload = [
             'key' => $this->apiKey,
-            'token' => $this->apiToken,
-            'idList' => $data['list_id'] ?? $this->listId,
+            'token' => $token,
+            'idList' => $data['list_id'],
             'name' => $data['title'],
             'desc' => $this->formatDescription($data),
             'pos' => 'top',
@@ -94,18 +94,55 @@ class TrelloService
     }
 
     /**
-     * Get lists from the configured board.
+     * Get boards for the authenticated user.
      *
      * @return array
      */
-    public function getLists(): array
+    public function getBoards(): array
     {
-        $url = "https://api.trello.com/1/boards/{$this->boardId}/lists";
+        $url = "https://api.trello.com/1/members/me/boards";
+        
+        // Refresh token from session
+        $token = session('trello_user.token') ?? $this->apiToken;
 
         try {
             $response = Http::get($url, [
                 'key' => $this->apiKey,
-                'token' => $this->apiToken,
+                'token' => $token,
+                'filter' => 'open',
+                'fields' => 'id,name,url'
+            ]);
+
+            if ($response->successful()) {
+                return $response->json();
+            }
+
+            Log::error('Trello API Error (Get Boards): ' . $response->body());
+            return [];
+
+        } catch (\Exception $e) {
+            Log::error('Trello Service Exception (Get Boards): ' . $e->getMessage());
+            return [];
+        }
+    }
+
+    /**
+     * Get lists from a specific board.
+     *
+     * @param string $boardId
+     * @return array
+     */
+    public function getLists(string $boardId): array
+    {
+        $url = "https://api.trello.com/1/boards/{$boardId}/lists";
+        
+        // Refresh token from session
+        $token = session('trello_user.token') ?? $this->apiToken;
+
+        try {
+            $response = Http::get($url, [
+                'key' => $this->apiKey,
+                'token' => $token,
             ]);
 
             if ($response->successful()) {

@@ -30,7 +30,7 @@ class StoreTicketRequest extends FormRequest
             'priority' => 'required|string|in:Baixa,Média,Alta',
             'system' => 'nullable|string|max:100',
             'environment' => 'nullable|string|max:50',
-            'list_id' => 'nullable|string',
+            'list_id' => 'required|string',
             'attachments' => 'nullable|array',
             'attachments.*' => 'file|max:10240|mimes:jpg,jpeg,png,pdf,doc,docx,txt', // 10MB max
         ];

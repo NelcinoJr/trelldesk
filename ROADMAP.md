@@ -1,6 +1,6 @@
 # Roadmap - Mini Service Desk com Integração Trello
 
-Este projeto consiste em um sistema simples para abertura de chamados internos que cria automaticamente cards no Trello. A stack utilizada será Laravel, Vue.js, Tailwind CSS e Docker.
+Este projeto consiste em um sistema simples para abertura de chamados internos que cria automaticamente cards no Trello. A stack utilizada é Laravel, Vue.js, Tailwind CSS e Docker.
 
 ## Fase 1: Configuração e Infraestrutura
 - [x] Inicializar projeto Laravel
@@ -37,12 +37,12 @@ Este projeto consiste em um sistema simples para abertura de chamados internos q
 
 ## Fase 4: Testes e Qualidade
 - [x] Testes Unitários (`TrelloService`)
-- [ ] Testes de Feature/Integração (Endpoint de criação de ticket)
-- [ ] Refatoração e Limpeza de código
+- [x] Testes de Feature/Integração (Endpoint de criação de ticket)
+- [x] Refatoração e Limpeza de código
 
 ## Fase 5: Documentação e Entrega
 - [x] Criar README.md completo
     - [x] Instruções de instalação (Docker/Local)
     - [x] Configuração do Trello (como obter chaves e IDs)
     - [x] Exemplos de uso
-- [ ] Revisão final dos critérios de aceite
+- [x] Revisão final dos critérios de aceite

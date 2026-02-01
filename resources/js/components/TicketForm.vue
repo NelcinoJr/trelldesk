@@ -18,7 +18,9 @@ const form = ref({
     list_id: '',
 });
 
+const boards = ref([]);
 const lists = ref([]);
+const selectedBoard = ref('');
 const files = ref([]);
 const loading = ref(false);
 const message = ref(null);
@@ -29,18 +31,38 @@ const handleFileUpload = (event) => {
     files.value = Array.from(event.target.files);
 };
 
-const fetchLists = async () => {
+const fetchBoards = async () => {
     if (!props.user) return;
     try {
-        const response = await axios.get('/api/lists');
-        lists.value = response.data;
+        const response = await axios.get('/api/boards');
+        boards.value = response.data;
     } catch (err) {
-        console.error("Erro ao buscar listas:", err);
+        console.error("Erro ao buscar quadros:", err);
     }
 };
 
-onMounted(() => {
+const fetchLists = async () => {
+    if (!selectedBoard.value) {
+        lists.value = [];
+        return;
+    }
+    
+    try {
+        const response = await axios.get(`/api/lists?boardId=${selectedBoard.value}`);
+        lists.value = response.data;
+    } catch (err) {
+        console.error("Erro ao buscar listas:", err);
+        lists.value = [];
+    }
+};
+
+const onBoardChange = () => {
+    form.value.list_id = ''; // Reset list selection
     fetchLists();
+};
+
+onMounted(() => {
+    fetchBoards();
 });
 
 const submitForm = async () => {
@@ -89,6 +111,12 @@ const submitForm = async () => {
 };
 
 const resetForm = () => {
+    // Keep board selection, reset list? Or reset everything?
+    // Let's keep board but reset list selection for now, or maybe keep both.
+    // User often opens multiple tickets for same board.
+    // But requirement implies "Limpeza" so let's reset form fields but maybe keep board if convenient.
+    // For now, strict reset.
+    
     form.value = {
         name: props.user ? props.user.name : '',
         email: props.user ? props.user.email : '',
@@ -100,6 +128,9 @@ const resetForm = () => {
         environment: '',
         list_id: '',
     };
+    // Note: selectedBoard is NOT in form object, so it persists unless we reset it.
+    // Let's persist it for better UX.
+    
     files.value = [];
     document.getElementById('attachments').value = '';
 };
@@ -139,11 +170,22 @@ const resetForm = () => {
             </div>
 
             <form @submit.prevent="submitForm" class="space-y-4">
-                <!-- Projeto / Lista -->
+                <!-- Projeto (Board) -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Projeto / Lista Destino</label>
-                    <select v-model="form.list_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 border p-2">
-                        <option value="">Padrão (Entrada)</option>
+                    <label class="block text-sm font-medium text-gray-700">Projeto (Quadro Trello) *</label>
+                    <select v-model="selectedBoard" @change="onBoardChange" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 border p-2">
+                        <option value="" disabled>Selecione um quadro...</option>
+                        <option v-for="board in boards" :key="board.id" :value="board.id">
+                            {{ board.name }}
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Lista (Coluna) -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Lista (Coluna) *</label>
+                    <select v-model="form.list_id" :disabled="!selectedBoard" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 border p-2 disabled:bg-gray-100">
+                        <option value="" disabled>Selecione uma lista...</option>
                         <option v-for="list in lists" :key="list.id" :value="list.id">
                             {{ list.name }}
                         </option>
@@ -170,6 +212,12 @@ const resetForm = () => {
                             <option>Alta</option>
                         </select>
                     </div>
+                </div>
+
+                <!-- E-mail -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">E-mail para contato *</label>
+                    <input v-model="form.email" type="email" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 border p-2">
                 </div>
 
                 <!-- Título -->

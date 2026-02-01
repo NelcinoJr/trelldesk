@@ -10,7 +10,9 @@ class AuthController extends Controller
 {
     public function redirect(): RedirectResponse
     {
-        return Socialite::driver('trello')->redirect();
+        return Socialite::driver('trello')
+            ->scopes(['read', 'write'])
+            ->redirect();
     }
 
     public function callback(): RedirectResponse

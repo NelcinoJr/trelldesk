@@ -41,6 +41,7 @@ class TrelloServiceTest extends TestCase
             'description' => 'Descrição do problema',
             'system' => 'CRM',
             'environment' => 'Produção',
+            'list_id' => 'fake-list-from-data', // Now required
         ];
 
         $result = $service->createCard($data);
@@ -52,7 +53,7 @@ class TrelloServiceTest extends TestCase
         Http::assertSent(function ($request) {
             return $request->url() == 'https://api.trello.com/1/cards' &&
                    $request['key'] == 'fake-key' &&
-                   $request['idList'] == 'fake-list';
+                   $request['idList'] == 'fake-list-from-data';
         });
     }
 
@@ -71,6 +72,7 @@ class TrelloServiceTest extends TestCase
             'type' => 'Bug',
             'priority' => 'Baixa',
             'description' => 'Desc',
+            'list_id' => 'some-list',
         ];
 
         $result = $service->createCard($data);
