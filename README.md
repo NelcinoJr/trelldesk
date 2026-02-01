@@ -6,6 +6,12 @@ Ideal para times de TI, RH ou Facilities que usam o Trello para gerenciar tarefa
 
 ---
 
+## 🎥 Demo do Sistema
+
+[Assista ao vídeo explicativo](https://www.awesomescreenshot.com/video/48967318?key=3360a9c7a27602701d06cd20b9830ce2)
+
+---
+
 ## ✨ Funcionalidades
 
 - **Integração Total**: Cria cards no Trello instantaneamente.
@@ -89,31 +95,22 @@ Com o sistema rodando, execute:
 
 ## 🔑 Como obter as Chaves do Trello
 
-Para que o sistema converse com o Trello, você precisa configurar 4 chaves no seu arquivo `.env`.
+Para que o sistema converse com o Trello, você precisa configurar apenas 2 chaves no seu arquivo `.env`.
 
 1.  Acesse: [https://trello.com/power-ups/admin](https://trello.com/power-ups/admin)
 2.  Clique em **"New"** para criar uma integração (dê um nome, ex: "TrellDesk").
 3.  Gere a **API Key**.
     *   Copie a chave e cole em `TRELLO_KEY` no seu `.env`.
-4.  Gere o **Token**.
-    *   Na mesma página, clique no link "Token" (geralmente diz "manually generate a token"). Autorize e copie o token gerado.
-    *   Cole em `TRELLO_TOKEN` no `.env`.
-5.  **OAuth Secret** (Para o Login funcionar).
+4.  **OAuth Secret**.
     *   Volte na página da API Key. O "OAuth Secret" fica logo abaixo da Key.
     *   Cole em `TRELLO_SECRET` no `.env`.
-6.  **IDs do Board e da Lista**.
-    *   Abra o quadro do Trello que você quer usar.
-    *   Adicione `.json` ao final da URL (ex: `trello.com/b/xYz123/meu-quadro.json`).
-    *   Busque (Ctrl+F) por `"id":` logo no começo para achar o ID do Board (`TRELLO_BOARD_ID`).
-    *   Busque por `"lists"` para achar o ID da lista onde os cards cairão por padrão (`TRELLO_LIST_ID`).
+
+> **Nota:** Não é necessário gerar Token manualmente nem buscar IDs de quadros. O sistema fará isso automaticamente quando você fizer login.
 
 **Exemplo do seu `.env` final:**
 ```ini
 TRELLO_KEY=sua_chave_aqui
-TRELLO_TOKEN=seu_token_aqui
 TRELLO_SECRET=seu_segredo_aqui
-TRELLO_BOARD_ID=id_do_board
-TRELLO_LIST_ID=id_da_lista
 TRELLO_REDIRECT_URI=http://localhost/auth/trello/callback
 ```
 
