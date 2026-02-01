@@ -74,3 +74,4 @@ Sistema simples de abertura de chamados com integração automática ao Trello.
 - **Validação**: Validação robusta no Backend (`StoreTicketRequest`) e feedback visual no Frontend.
 - **Docker**: Uso do Laravel Sail para padronizar o ambiente de desenvolvimento.
 - **Build**: Uso de `npm run build` para gerar assets estáticos e evitar problemas de conexão com servidor dev em ambientes Docker complexos.
+# trelldesk
