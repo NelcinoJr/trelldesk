@@ -8,7 +8,9 @@ Ideal para times de TI, RH ou Facilities que usam o Trello para gerenciar tarefa
 
 ## 🎥 Demo do Sistema
 
-[Assista ao vídeo explicativo](https://www.awesomescreenshot.com/video/48967318?key=3360a9c7a27602701d06cd20b9830ce2)
+[![Assista ao Vídeo](https://via.placeholder.com/800x450/172b4d/ffffff?text=▶+Assistir+Demo+do+TrellDesk)](https://www.awesomescreenshot.com/video/48967318?key=3360a9c7a27602701d06cd20b9830ce2)
+
+> *Clique na imagem acima para assistir à demonstração completa das funcionalidades.*
 
 ---
 
